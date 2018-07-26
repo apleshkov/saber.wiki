@@ -5,6 +5,7 @@
     * Property Injections
     * Member Injections
     * Handling
+  * Thread-safety
   * Provider
   * Binder
   * External
