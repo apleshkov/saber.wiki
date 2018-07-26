@@ -2,10 +2,10 @@
   * [Container](Container)
   * [Service](Service)
     * [Cached](Cached_Service)
-  * Service Injections
-    * Handling
-  * Thread-safety
-  * Provider
-  * Binder
-  * External
-  * Dependency
+  * [Injections](Injections)
+    * [Handling](Injections_Handling)
+  * [Thread-safety](Thread-safety)
+  * [Provider](Provider)
+  * [Binder](Binder)
+  * [External](External)
+  * [Dependency](Dependency)
