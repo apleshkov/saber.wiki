@@ -4,7 +4,7 @@ Could be `class` or `struct`.
 
 ## Simple
 
-```
+```swift
 // @saber.scope(App)
 // ^ scope
 class NetworkManager {}
@@ -12,7 +12,7 @@ class NetworkManager {}
 
 Generated:
 
-```
+```swift
 internal class AppContainer: AppContaining {
 
     internal init() {
