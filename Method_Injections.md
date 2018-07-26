@@ -22,6 +22,7 @@ internal class AppContainer: AppContaining {
 
     internal var networkManager: PseudoTest.NetworkManager {
         let networkManager = self.makeNetworkManager()
+        self.injectTo(networkManager: networkManager)
         return networkManager
     }
 
