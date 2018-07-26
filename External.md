@@ -6,6 +6,14 @@ In case you want to configure a container with some external dependencies.
 class AppExternals {
     
     let analytics: Analytics = Analytics()
+    
+    var fileStorage: FileStorage {
+        return FileStorage()
+    }
+    
+    func environment() -> Env {
+        return Env()
+    }
 }
 
 // @saber.container(AppContainer)
@@ -18,6 +26,15 @@ class NetworkManager {
     
     // @saber.inject
     var analytics: Analytics? = nil
+    
+    // @saber.inject
+    func set(fileStorage: FileStorage) {
+        // ...
+    }
+    
+    init(env: Env) {
+        // ...
+    }
 }
 ```
 
@@ -39,11 +56,12 @@ internal class AppContainer: AppContaining {
     }
 
     private func makeNetworkManager() -> NetworkManager {
-        return NetworkManager()
+        return NetworkManager(env: self.appExternals.environment())
     }
 
     private func injectTo(networkManager: NetworkManager) {
         networkManager.analytics = self.appExternals.analytics
+        networkManager.set(fileStorage: self.appExternals.fileStorage)
     }
 
 }
