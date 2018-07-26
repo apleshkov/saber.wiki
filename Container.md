@@ -15,12 +15,36 @@ Annotations:
 protocol AppContaining {}
 ```
 
-Generates:
+Generated:
 
 ```
 // AppContainer.saber.swift
 
 import Foundation
+
+internal class AppContainer: AppContaining {
+
+    internal init() {
+    }
+
+}
+```
+
+## Imports
+
+```
+// @saber.container(AppContainer)
+// @saber.scope(App)
+// @saber.imports(UIKit)
+// ^ importing UIKit
+protocol AppContaining {}
+```
+
+Generated:
+
+```
+import Foundation
+import UIKit // imported
 
 internal class AppContainer: AppContaining {
 
