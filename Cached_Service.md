@@ -1,6 +1,6 @@
 # Cached Service
 
-```
+```swift
 // @saber.scope(App)
 // @saber.cached
 class NetworkManager {}
@@ -8,7 +8,7 @@ class NetworkManager {}
 
 Generated:
 
-```
+```swift
 internal class AppContainer: AppContaining {
 
     private var cached_networkManager: PseudoTest.NetworkManager?
