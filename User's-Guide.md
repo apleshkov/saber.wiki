@@ -1,1 +1,0 @@
-Welcome to the saber wiki! Use the sidebar on the right :)
