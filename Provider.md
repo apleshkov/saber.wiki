@@ -29,30 +29,30 @@ internal class AppContainer: AppContaining {
     internal init() {
     }
 
-    internal var networkManager: PseudoTest.NetworkManager {
+    internal var networkManager: NetworkManager {
         let networkManager = self.makeNetworkManager()
         return networkManager
     }
 
-    internal var loggerProvider: PseudoTest.LoggerProvider {
+    internal var loggerProvider: LoggerProvider {
         let loggerProvider = self.makeLoggerProvider()
         return loggerProvider
     }
 
-    internal var consoleLogger: PseudoTest.ConsoleLogger {
+    internal var consoleLogger: ConsoleLogger {
         let consoleLogger = self.makeConsoleLogger()
         return consoleLogger
     }
 
-    private func makeNetworkManager() -> PseudoTest.NetworkManager {
-        return PseudoTest.NetworkManager(logger: self.consoleLogger)
+    private func makeNetworkManager() -> NetworkManager {
+        return NetworkManager(logger: self.consoleLogger)
     }
 
-    private func makeLoggerProvider() -> PseudoTest.LoggerProvider {
-        return PseudoTest.LoggerProvider()
+    private func makeLoggerProvider() -> LoggerProvider {
+        return LoggerProvider()
     }
 
-    private func makeConsoleLogger() -> PseudoTest.ConsoleLogger {
+    private func makeConsoleLogger() -> ConsoleLogger {
         let provider = self.loggerProvider
         return provider.provide()
     }
