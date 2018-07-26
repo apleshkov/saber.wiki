@@ -1,4 +1,4 @@
-## Initializer Injections
+# Initializer Injections
 
 ```
 // @saber.scope(App)
