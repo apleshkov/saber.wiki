@@ -14,9 +14,6 @@ Generated:
 ```swift
 internal class AppContainer: AppContaining {
 
-    internal init() {
-    }
-
     ...
 
     internal var networkManager: PseudoTest.NetworkManager {
