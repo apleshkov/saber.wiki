@@ -1,6 +1,6 @@
 # Property Injections
 
-```
+```swift
 // @saber.scope(App)
 class NetworkManager {
     
@@ -11,16 +11,13 @@ class NetworkManager {
 
 Generated:
 
-```
+```swift
 internal class AppContainer: AppContaining {
 
     internal init() {
     }
 
-    internal var userStorage: PseudoTest.UserStorage {
-        let userStorage = self.makeUserStorage()
-        return userStorage
-    }
+    ...
 
     internal var networkManager: PseudoTest.NetworkManager {
         let networkManager = self.makeNetworkManager()
@@ -28,16 +25,12 @@ internal class AppContainer: AppContaining {
         return networkManager
     }
 
-    private func makeUserStorage() -> PseudoTest.UserStorage {
-        return PseudoTest.UserStorage()
-    }
-
     private func makeNetworkManager() -> PseudoTest.NetworkManager {
         return PseudoTest.NetworkManager()
     }
 
     private func injectTo(networkManager: PseudoTest.NetworkManager) {
-        networkManager.userStorage = self.userStorage
+        networkManager.userStorage = self.userStorage // HERE!
     }
 
 }
