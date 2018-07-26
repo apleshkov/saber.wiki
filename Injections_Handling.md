@@ -1,5 +1,7 @@
 # Handling Injections
 
+Works __only__ if there're property or method injections.
+
 ```swift
 // @saber.scope(App)
 class NetworkManager {
@@ -33,7 +35,7 @@ internal class AppContainer: AppContaining {
 
     private func injectTo(networkManager: PseudoTest.NetworkManager) {
         networkManager.userStorage = self.userStorage
-        networkManager.postInit()
+        networkManager.postInit() // HERE!
     }
 
 }
