@@ -1,9 +1,8 @@
 * User's Guide
   * [Container](Container)
   * [Service](Service)
-    * Initialzer Injections
-    * Property Injections
-    * Member Injections
+    * [Cached](Cached_Service)
+  * Service Injections
     * Handling
   * Thread-safety
   * Provider
