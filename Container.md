@@ -10,7 +10,7 @@ Annotations:
 
 ## Simple
 
-```
+```swift
 // @saber.container(AppContainer)
 // @saber.scope(App)
 protocol AppContaining {}
@@ -18,7 +18,7 @@ protocol AppContaining {}
 
 Generated:
 
-```
+```swift
 // AppContainer.saber.swift
 
 import Foundation
@@ -33,7 +33,7 @@ internal class AppContainer: AppContaining {
 
 ## Imports
 
-```
+```swift
 // @saber.container(AppContainer)
 // @saber.scope(App)
 // @saber.imports(UIKit)
@@ -43,7 +43,7 @@ protocol AppContaining {}
 
 Generated:
 
-```
+```swift
 import Foundation
 import UIKit // imported
 
