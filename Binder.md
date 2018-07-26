@@ -34,12 +34,12 @@ internal class AppContainer: AppContaining {
     internal init() {
     }
 
-    internal var networkManager: PseudoTest.NetworkManager {
+    internal var networkManager: NetworkManager {
         let networkManager = self.makeNetworkManager()
         return networkManager
     }
 
-    internal var consoleLogger: PseudoTest.ConsoleLogger {
+    internal var consoleLogger: ConsoleLogger {
         let consoleLogger = self.makeConsoleLogger()
         return consoleLogger
     }
@@ -48,12 +48,12 @@ internal class AppContainer: AppContaining {
         return self.consoleLogger
     }
 
-    private func makeNetworkManager() -> PseudoTest.NetworkManager {
-        return PseudoTest.NetworkManager(logger: self.logging)
+    private func makeNetworkManager() -> NetworkManager {
+        return NetworkManager(logger: self.logging)
     }
 
-    private func makeConsoleLogger() -> PseudoTest.ConsoleLogger {
-        return PseudoTest.ConsoleLogger()
+    private func makeConsoleLogger() -> ConsoleLogger {
+        return ConsoleLogger()
     }
 
 }
