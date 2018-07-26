@@ -1,6 +1,6 @@
 # Initializer Injections
 
-```
+```swift
 // @saber.scope(App)
 class UserStorage {}
 
@@ -18,7 +18,7 @@ class NetworkManager {
 
 Generated:
 
-```
+```swift
 internal class AppContainer: AppContaining {
 
     internal init() {
@@ -49,7 +49,7 @@ internal class AppContainer: AppContaining {
 
 Annotate the needed initializer with `@saber.inject` to avoid errors.
 
-```
+```swift
 // @saber.scope(App)
 class NetworkManager {
     
