@@ -29,3 +29,5 @@ internal class AppContainer: AppContaining {
 
 }
 ```
+
+Please, also see a section about [thread-safety](Thread-safety).
