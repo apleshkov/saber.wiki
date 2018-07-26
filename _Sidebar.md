@@ -1,6 +1,10 @@
 * User's Guide
   * [Container](Container)
-  * Service
+  * [Service](Service)
+    * Initialzer Injections
+    * Property Injections
+    * Member Injections
+    * Handling
   * Provider
   * Binder
   * External
