@@ -8,7 +8,7 @@ class NetworkManager {
     var userStorage: UserStorage? = nil
     
     // @saber.didInject
-    func didInject() {
+    func postInit() {
         print("injected")
     }
 }
@@ -33,7 +33,7 @@ internal class AppContainer: AppContaining {
 
     private func injectTo(networkManager: PseudoTest.NetworkManager) {
         networkManager.userStorage = self.userStorage
-        networkManager.didInject()
+        networkManager.postInit()
     }
 
 }
