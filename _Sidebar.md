@@ -7,7 +7,7 @@
     * [Property](Property_Injections)
     * [Method](Method_Injections)
     * [Handling](Injections_Handling)
-    * [Inject only](Inject_Only)
+    * [Inject Only](Inject_Only)
   * [Thread-safety](Thread-safety)
   * [Provider](Provider)
   * [Binder](Binder)
