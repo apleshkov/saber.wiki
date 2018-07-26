@@ -16,17 +16,17 @@ internal class AppContainer: AppContaining {
 
     // ...
 
-    internal var networkManager: PseudoTest.NetworkManager {
+    internal var networkManager: NetworkManager {
         let networkManager = self.makeNetworkManager()
         self.injectTo(networkManager: networkManager)
         return networkManager
     }
 
-    private func makeNetworkManager() -> PseudoTest.NetworkManager {
-        return PseudoTest.NetworkManager()
+    private func makeNetworkManager() -> NetworkManager {
+        return NetworkManager()
     }
 
-    private func injectTo(networkManager: PseudoTest.NetworkManager) {
+    private func injectTo(networkManager: NetworkManager) {
         networkManager.userStorage = self.userStorage // HERE!
     }
 
