@@ -19,7 +19,7 @@ internal class AppContainer: AppContaining {
 
     // ...
 
-    internal func injectTo(networkManager: PseudoTest.NetworkManager) {
+    internal func injectTo(networkManager: NetworkManager) {
         networkManager.userStorage = self.userStorage
     }
 
