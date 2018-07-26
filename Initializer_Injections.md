@@ -24,22 +24,22 @@ internal class AppContainer: AppContaining {
     internal init() {
     }
 
-    internal var userStorage: PseudoTest.UserStorage {
+    internal var userStorage: UserStorage {
         let userStorage = self.makeUserStorage()
         return userStorage
     }
 
-    internal var networkManager: PseudoTest.NetworkManager {
+    internal var networkManager: NetworkManager {
         let networkManager = self.makeNetworkManager()
         return networkManager
     }
 
-    private func makeUserStorage() -> PseudoTest.UserStorage {
-        return PseudoTest.UserStorage()
+    private func makeUserStorage() -> UserStorage {
+        return UserStorage()
     }
 
-    private func makeNetworkManager() -> PseudoTest.NetworkManager {
-        return PseudoTest.NetworkManager(userStorage: self.userStorage)
+    private func makeNetworkManager() -> NetworkManager {
+        return NetworkManager(userStorage: self.userStorage)
     }
 
 }
