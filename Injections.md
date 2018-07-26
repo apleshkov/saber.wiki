@@ -46,3 +46,24 @@ internal class AppContainer: AppContaining {
 
 }
 ```
+
+### Multiple Initializers
+
+Annotate the needed initializer with `@saber.inject` to avoid errors.
+
+```
+// @saber.scope(App)
+class NetworkManager {
+    
+    private let userStorage: UserStorage
+    
+    init() {
+        self.userStorage = UserStorage()
+    }
+    
+    // @saber.inject
+    init(userStorage: UserStorage) {
+        self.userStorage = userStorage
+    }
+}
+```
