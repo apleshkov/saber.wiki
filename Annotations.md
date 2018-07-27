@@ -1,6 +1,8 @@
 # Annotations
 
-There're some requirements to follow:
+_Saber_ uses annotations to get an info for building [containers](Container).
+
+Simple rules to follow:
 
 ## Only single-line comments
 
