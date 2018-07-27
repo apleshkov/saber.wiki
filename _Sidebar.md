@@ -9,6 +9,7 @@
     * [Method](Method_Injections)
     * [Handling](Injections_Handling)
     * [Inject Only](Inject_Only)
+    * [Lazy](Lazy_Injections)
   * [Thread-safety](Thread-safety)
   * [Provider](Provider)
   * [Binder](Binder)
