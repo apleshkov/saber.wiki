@@ -1,33 +1,18 @@
 # Service
 
-Could be `class` or `struct`.
+Every service is a `class` or `struct` and can be attached to a needed [container](Container) via _scope_ (see the [container section](Container)).
 
-## Simple
+A service may depend on other services and its container can inject such dependencies via:
+- a service [initializer](Initializer_Injections)
+- a service [properties](Property_Injections)
+- a service [instance methods](Method_Injections)
 
-```swift
-// @saber.scope(App)
-// ^ scope
-class NetworkManager {}
-```
+It's possible to mark an injection as ["lazy"](Lazy_Injections) to postpone a dependency creation by a container.
 
-Generated:
+You can mark a service as ["cached"](Cached_Service) to use the only one instance.
 
-```swift
-internal class AppContainer: AppContaining {
+Mark a service as ["inject_only"](Inject_Only) in case you don't control its creation (e.g. a `UIViewController` from a Storyboard), but still want to inject dependencies there.
 
-    internal init() {
-    }
+Use [bindings](Binder) if you want to keep some dependencies as abstract as possible.
 
-    // Accessor to a service
-    internal var networkManager: NetworkManager {
-        let networkManager = self.makeNetworkManager()
-        return networkManager
-    }
-
-    // Making a service, uses a default initializer if none declared
-    private func makeNetworkManager() -> NetworkManager {
-        return PseudoTest.NetworkManager()
-    }
-
-}
-```
+See about [providers](Provider) in case you don't "own" a class (e.g. it's a third-party class), but want to use it as a dependency.
