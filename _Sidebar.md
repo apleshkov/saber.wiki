@@ -3,7 +3,7 @@
   * [Container](Container)
   * [Service](Service)
     * [Cached](Cached_Service)
-  * [Injections](Injections)
+  * Injections
     * [Initializer](Initializer_Injections)
     * [Property](Property_Injections)
     * [Method](Method_Injections)
