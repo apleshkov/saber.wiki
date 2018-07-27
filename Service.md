@@ -1,5 +1,3 @@
-# Service
-
 Every service is a `class` or `struct` and can be attached to a needed [container](Container) via _scope_ (see the [container section](Container)).
 
 A service may depend on other services and its container can inject such dependencies via:
