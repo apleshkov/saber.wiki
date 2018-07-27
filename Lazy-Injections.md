@@ -1,5 +1,3 @@
-# Lazy Injections
-
 Sometimes you don't want to get an instance of a dependency in the moment of its injection.
 
 _Saber_ considers an injection as "lazy" if it's a _lambda_ with a __return value__ and __no__ arguments: `() -> Foo`.
