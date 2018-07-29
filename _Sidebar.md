@@ -2,7 +2,7 @@
   * [Annotations](Annotations)
   * [Container](Container)
   * [Service](Service)
-    * [Cached](Cached_Service)
+    * [Cached](Cached-Service)
   * Injections
     * [Initializer](Initializer_Injections)
     * [Property](Property_Injections)
