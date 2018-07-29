@@ -1,5 +1,3 @@
-# Cached Service
-
 ```swift
 // @saber.scope(App)
 // @saber.cached
