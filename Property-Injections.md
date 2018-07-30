@@ -1,34 +1,16 @@
-# Property Injections
-
+Mark a property with the `@saber.inject` annotation to inject a dependency:
 ```swift
 // @saber.scope(App)
-class NetworkManager {
-    
+class StorageManager {
+
     // @saber.inject
-    var userStorage: UserStorage!
+    var logger: Logging?
+
+    // @saber.inject
+    var fileManager: FileManager!
 }
 ```
 
-Generated:
+Such property should be __mutable__ and has an explicitly declared type, so _Saber_ can determine which dependency to inject.
 
-```swift
-internal class AppContainer: AppContaining {
-
-    // ...
-
-    internal var networkManager: NetworkManager {
-        let networkManager = self.makeNetworkManager()
-        self.injectTo(networkManager: networkManager)
-        return networkManager
-    }
-
-    private func makeNetworkManager() -> NetworkManager {
-        return NetworkManager()
-    }
-
-    private func injectTo(networkManager: NetworkManager) {
-        networkManager.userStorage = self.userStorage // HERE!
-    }
-
-}
-```
+Also it's possible to [handle](Injections-Handling) the completion of property/method injections.
