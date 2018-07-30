@@ -5,12 +5,12 @@ A service may depend on other services and its container can inject such depende
 - a service [properties](Property-Injections)
 - a service [instance methods](Method-Injections)
 
-It's possible to mark an injection as ["lazy"](Lazy-Injections) to postpone a dependency creation by a container.
+It's possible to mark an injection as ["lazy"](Lazy-Injections) to its creation.
 
-You can mark a service as ["cached"](Cached-Service) to use the only one instance.
+Also see about [providers](Provider) in case you don't "own" a class (e.g. it's a third-party class), but want to use it as a dependency.
 
-Mark a service as ["inject_only"](Inject-Only) in case you don't control its creation (e.g. a `UIViewController` from a Storyboard), but still want to inject dependencies there.
-
-Use [bindings](Binder) if you want to keep some dependencies as abstract as possible.
-
-See about [providers](Provider) in case you don't "own" a class (e.g. it's a third-party class), but want to use it as a dependency.
+All service annotations:
+- `@saber.scope(ScopeName)`: associates a service with a corresponding [container](Container) (only one container for each service).
+- `@saber.cached`: a ["cached"](Cached-Service) service __instance__ is reusable.
+- `@saber.injectOnly`: tells _Saber_ to generate an [injector only](Inject-Only). It's useful if you don't control a service creation (e.g. view controllers from storyboards), but still want to inject dependencies there.
+- `@saber.bindTo(TypeName)`: helps to make some dependencies abstract (more info in a corresponding [section](Binder)).
