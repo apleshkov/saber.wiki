@@ -42,6 +42,6 @@ class A {}
 class A {}
 
 // WRONG:
-// @saber.scope(App) Some text on the same line breaks parsing
+// @saber.scope(App) Any text on the same line breaks parsing
 class A {}
 ```
