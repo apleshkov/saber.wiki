@@ -1,4 +1,4 @@
-In case you want to keep a dependency abstract.
+Use the `@saber.bindTo(Protocol)` to keep a dependency abstract.
 
 ```swift
 protocol Logging {
