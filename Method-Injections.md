@@ -1,38 +1,25 @@
-# Method Injections
-
+Annotate your methods with the `@saber.inject` annotation to inject dependencies:
 ```swift
 // @saber.scope(App)
-class NetworkManager {
-    
-    private var userStorage: UserStorage? = nil
-    
-    // @saber.inject
-    func set(userStorage: UserStorage) {
-        self.userStorage = userStorage
-    }
-}
-```
-
-Generated:
-
-```swift
-internal class AppContainer: AppContaining {
+class StorageManager {
 
     // ...
 
-    internal var networkManager: NetworkManager {
-        let networkManager = self.makeNetworkManager()
-        self.injectTo(networkManager: networkManager)
-        return networkManager
+    // @saber.inject
+    func set(_ env: Env) {
+        // ...
     }
 
-    private func makeNetworkManager() -> NetworkManager {
-        return NetworkManager()
+    // @saber.inject
+    func set(current user: User) {
+        // ...
     }
 
-    private func injectTo(networkManager: NetworkManager) {
-        networkManager.set(userStorage: self.userStorage) // HERE!
+    // @saber.inject
+    func set(logger: Logging, fileManager: FileManager) {
+        // ...
     }
-
 }
 ```
+
+Also it's possible to [handle](Injections-Handling) the completion of property/method injections.
