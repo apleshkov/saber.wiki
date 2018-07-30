@@ -1,5 +1,3 @@
-# Binder
-
 In case you want to keep a dependency abstract.
 
 ```swift
@@ -20,41 +18,11 @@ class ConsoleLogger: Logging {
 // @saber.scope(App)
 class NetworkManager {
     
+    // @saber.inject
     init(logger: Logging) {
         // ...
     }
 }
 ```
 
-Generated:
-
-```swift
-internal class AppContainer: AppContaining {
-
-    internal init() {
-    }
-
-    internal var networkManager: NetworkManager {
-        let networkManager = self.makeNetworkManager()
-        return networkManager
-    }
-
-    internal var consoleLogger: ConsoleLogger {
-        let consoleLogger = self.makeConsoleLogger()
-        return consoleLogger
-    }
-
-    internal var logging: Logging {
-        return self.consoleLogger
-    }
-
-    private func makeNetworkManager() -> NetworkManager {
-        return NetworkManager(logger: self.logging)
-    }
-
-    private func makeConsoleLogger() -> ConsoleLogger {
-        return ConsoleLogger()
-    }
-
-}
-```
+Unfortunately it's impossible to declare another logger implementation and also bind it to the `Logging` protocol. Use [providers](Provider) for additional cases.
