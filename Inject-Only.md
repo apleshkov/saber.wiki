@@ -1,33 +1,57 @@
-# Inject Only
+There're some cases when you don't control a service creation. For example you're creating an iOS app with Interface Builder.
 
-In case you don't control the creation of a service.
+All you need is to annotate your service with `@saber.injectOnly` and invoke the generated injector manually.
 
+# Example
+
+Declare a container:
+```swift
+// @saber.container(AppContainer)
+// @saber.scope(App)
+protocol AppContaining {}
+```
+
+Create a very simple service:
+```swift
+// @saber.scope(App)
+// @saber.cached
+class UserManager {
+    
+    var currentUserName: String {
+        return "Steve"
+    }
+}
+```
+
+Create an instance of the `AppContainer` somewhere in your code, e.g. in `AppDelegate.swift`:
+```swift
+@UIApplicationMain
+class AppDelegate: UIResponder, UIApplicationDelegate {
+
+    var window: UIWindow?
+
+    let appContainer = AppContainer() // HERE!
+
+    // ...
+}
+```
+
+Then annotate your `ViewController`:
 ```swift
 // @saber.scope(App)
 // @saber.injectOnly
-class NetworkManager {
-    
+class ViewController: UIViewController {
+
     // @saber.inject
-    var userStorage: UserStorage? = nil
-}
-```
+    var userManager: UserManager!
 
-Generated:
+    override func awakeFromNib() {
+        super.awakeFromNib()
+        
+        let appContainer = (UIApplication.shared.delegate as! AppDelegate).appContainer
+        appContainer.injectTo(viewController: self)
 
-```swift
-internal class AppContainer: AppContaining {
-
-    // ...
-
-    internal func injectTo(networkManager: NetworkManager) {
-        networkManager.userStorage = self.userStorage
+        print(userManager.currentUserName) // Steve
     }
-
 }
-```
-
-## Usage
-
-```swift
-AppContainer().injectTo(networkManager: NetworkManager())
 ```
