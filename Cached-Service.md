@@ -16,6 +16,8 @@ Imagine there're two services: `ProductManager` and `UserManager`. Both of them 
 ```swift
 // @saber.scope(App)
 class ProductManager {
+
+    // @saber.inject
     init(networkManager: NetworkManager) {
         // ...
     }
@@ -23,6 +25,8 @@ class ProductManager {
 
 // @saber.scope(App)
 class UserManager {
+
+    // @saber.inject
     init(networkManager: NetworkManager) {
         // ...
     }
