@@ -11,7 +11,7 @@
     * [Inject Only](Inject-Only)
     * [Lazy](Lazy-Injections)
   * [Thread-safety](Thread-safety)
-  * [Provider](Provider)
   * [Binder](Binder)
+  * [Provider](Provider)
   * [External](External)
   * [Dependency](Dependency)
