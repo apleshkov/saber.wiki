@@ -1,42 +1,38 @@
-Sometimes you don't want to get an instance of a dependency in the moment of its injection.
+There're some cases when you want to get a dependency _on demand_. For example it's too "heavy" to create, so you don't want to slow your app launch.
 
-_Saber_ considers an injection as "lazy" if it's a _lambda_ with a __return value__ and __no__ arguments: `() -> Foo`.
+_Saber_ considers any injection as _lazy_ if it's a __lambda__ with a __return value__ and __no__ arguments: 
+```swift
+() -> Dependency
+```
 
-Every type of injection supports "laziness":
+Every type of injection supports laziness.
+
 ```swift
 // @saber.scope(App)
-class Bar {
-    
-    // @saber.inject
-    var makeFoo: (() -> Foo)!
-    
-    // @saber.inject
-    func set(fooFactory: () -> Foo) {
-        // ...
+// @saber.cached
+class UserStorage {
+
+    init() {
+        // very heavy initialization
     }
+}
+
+// @saber.scope(App)
+class UserManager {
     
-    init(foo: () -> Foo) {
-        // ...
+    // @saber.inject
+    // It's better to inject via initializer,
+    // but we use a property injection here
+    // for the sake of demonstration how to
+    // use lazy + force unwrapping
+    var userStorage: (() -> UserStorage)!
+    
+    func userName(id: String) -> String? {
+        // NOTE: UserStorage is *cached* (see above), so
+        //       we don't need to store its instance here
+        return userStorage().user(id: id).name
     }
 }
 ```
 
-Note that containers inject such dependencies as `{ [unowned self] in return self.dependency }`, so be careful with a container instance.
-
-For the code above _Saber_ will generate:
-```swift
-internal class AppContainer: AppContaining {
-
-    // ...
-
-    private func makeBar() -> Bar {
-        return Bar(foo: { [unowned self] in return self.foo }) // initializer
-    }
-
-    private func injectTo(bar: Bar) {
-        bar.makeFoo = { [unowned self] in return self.foo } // property
-        bar.set(fooFactory: { [unowned self] in return self.foo }) // method
-    }
-
-}
-```
+Note that containers inject lazy dependencies as `{ [unowned self] in return self.dependency }`, so please be careful.
