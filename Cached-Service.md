@@ -29,7 +29,7 @@ class UserManager {
 }
 ```
 
-So you want to make them use the __same__ instance of `NetworkManager`, just annotate it with `@saber.cached`:
+So to make them use the __same__ instance of `NetworkManager`, just annotate it with `@saber.cached`:
 
 ```swift
 // @saber.scope(App)
