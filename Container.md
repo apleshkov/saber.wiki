@@ -59,6 +59,8 @@ Let's add another service named `Bar` and set `Foo` as its dependency:
 ```swift
 // @saber.scope(App)
 class Bar {
+
+    // @saber.inject
     init(foo: Foo) {
         // ...
     }
