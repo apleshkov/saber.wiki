@@ -1,41 +1,14 @@
-# Thread-safety
+If you use [cached services](Cached-Service) and want to be sure about resolving dependencies from different threads, add the `@saber.threadSafe` annotation to your containers.
 
 ```swift
 // @saber.container(AppContainer)
 // @saber.scope(App)
 // @saber.threadSafe
 protocol AppContaining {}
-
-// @saber.scope(App)
-// @saber.cached
-class NetworkManager {
-}
 ```
 
-Generated:
+_Saber_ uses recursive locks to avoid freezing.
 
-```swift
-internal class AppContainer: AppContaining {
-
-    private let lock = NSRecursiveLock()
-
-    private var cached_networkManager: NetworkManager?
-
-    internal init() {
-    }
-
-    internal var networkManager: NetworkManager {
-        self.lock.lock()
-        defer { self.lock.unlock() }
-        if let cached = self.cached_networkManager { return cached }
-        let networkManager = self.makeNetworkManager()
-        self.cached_networkManager = networkManager
-        return networkManager
-    }
-
-    private func makeNetworkManager() -> NetworkManager {
-        return NetworkManager()
-    }
-
-}
-```
+What will be done _inside_ `lock()` & `unlock()`:
+- creation and all injections
+- storing inside a container
