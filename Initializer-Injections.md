@@ -1,67 +1,20 @@
-# Initializer Injections
-
+This type of injection brings dependencies as parameters of a service initializer.
 ```swift
 // @saber.scope(App)
-class UserStorage {}
+class UserManager {
 
-// @saber.scope(App)
-class NetworkManager {
-    
+    private let networkManager: NetworkManager
+
     private let userStorage: UserStorage
-    
-    // Single initializer, so we can skip `@saber.inject` annotation
-    init(userStorage: UserStorage) {
-        self.userStorage = userStorage
-    }
-}
-```
 
-Generated:
-
-```swift
-internal class AppContainer: AppContaining {
-
-    internal init() {
-    }
-
-    internal var userStorage: UserStorage {
-        let userStorage = self.makeUserStorage()
-        return userStorage
-    }
-
-    internal var networkManager: NetworkManager {
-        let networkManager = self.makeNetworkManager()
-        return networkManager
-    }
-
-    private func makeUserStorage() -> UserStorage {
-        return UserStorage()
-    }
-
-    private func makeNetworkManager() -> NetworkManager {
-        return NetworkManager(userStorage: self.userStorage)
-    }
-
-}
-```
-
-### Multiple Initializers
-
-Annotate the needed initializer with `@saber.inject` to avoid errors.
-
-```swift
-// @saber.scope(App)
-class NetworkManager {
-    
-    private let userStorage: UserStorage
-    
-    init() {
-        self.userStorage = UserStorage()
-    }
-    
     // @saber.inject
-    init(userStorage: UserStorage) {
+    init(networkManager: NetworkManager, userStorage: UserStorage) {
+        self.networkManager = networkManager
         self.userStorage = userStorage
     }
 }
 ```
+
+Such initializers are usually marked with the `@saber.inject` annotation. If your service has no explicit initializers, _Saber_ will use a default one - `init()`.
+
+Also it's possible to not annotate a _sole_ initializer (not preferable in terms of documenting your code).
