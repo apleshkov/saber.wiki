@@ -1,7 +1,7 @@
 * User's Guide
   * [Annotations](Annotations)
   * [Container](Container)
-    * [Dependency](Container-Dependency)
+    * [Inheritance](Container-Inheritance)
   * [Service](Service)
     * [Cached](Cached-Service)
   * Injections
