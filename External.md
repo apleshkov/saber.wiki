@@ -14,6 +14,9 @@ protocol AppContaining {}
 ```
 
 Every external is a `class` or `struct` with _instance_ properties (`let` or `var`) and methods describing corresponding dependencies. Then to create a container you have to provide all external instances manually to its initializer.
+```swift
+AppContainer(appExternals: AppExternals())
+```
 
 What will be ignored:
 - Non-instance (`static` or `class`) properties/methods will be ignored.
