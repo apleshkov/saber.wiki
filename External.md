@@ -1,68 +1,43 @@
-# External
+Sometimes it's necessary to configure a container with some _external_ dependencies:
+- environment, launch arguments, ...
+- third-party object _instances_
+- your object _instances_
+- ...
 
-In case you want to configure a container with some external dependencies.
+Use the `@saber.externals(One, Two, ...)` annotation to add container externals. You can add more than one externals.
 
-```swift
-class AppExternals {
-    
-    let analytics: Analytics = Analytics()
-    
-    var fileStorage: FileStorage {
-        return FileStorage()
-    }
-    
-    func environment() -> Env {
-        return Env()
-    }
-}
-
+```
 // @saber.container(AppContainer)
 // @saber.scope(App)
 // @saber.externals(AppExternals)
 protocol AppContaining {}
+```
 
-// @saber.scope(App)
-class NetworkManager {
-    
-    // @saber.inject
-    var analytics: Analytics? = nil
-    
-    // @saber.inject
-    func set(fileStorage: FileStorage) {
-        // ...
-    }
-    
-    init(env: Env) {
-        // ...
+Every external is a `class` or `struct` with _instance_ properties and methods describing corresponding dependencies. Then to create a container you have to provide all external instances manually to its initializer.
+
+Note that a property should have an __explicit__ type, because _Saber_ is unable to infer it automatically, so properties like `let env = Environment(...)` will be __ignored__. Also a method should __return__ a type. Non-returning methods will be __ignored__.
+
+```swift
+class AppExternals {
+
+    let env: Environment = Environment(...)
+
+    var userDefaults: UserDefaults {
+        return UserDefaults.standard
     }
 }
 ```
 
-Generated:
-
+It's also possible to make externals with any needed services via instance methods:
 ```swift
-internal class AppContainer: AppContaining {
+class AppExternals {
 
-    internal let appExternals: AppExternals
+    // ... (see above)
 
-    internal init(appExternals: AppExternals) {
-        self.appExternals = appExternals
+    // - `env` will be taken from itself
+    // - `appService` is an average container service
+    func bar(env: Environment, appService: AppService) -> Bar {
+        return Bar(env: env, appService: appService)
     }
-
-    internal var networkManager: NetworkManager {
-        let networkManager = self.makeNetworkManager()
-        self.injectTo(networkManager: networkManager)
-        return networkManager
-    }
-
-    private func makeNetworkManager() -> NetworkManager {
-        return NetworkManager(env: self.appExternals.environment())
-    }
-
-    private func injectTo(networkManager: NetworkManager) {
-        networkManager.analytics = self.appExternals.analytics
-        networkManager.set(fileStorage: self.appExternals.fileStorage)
-    }
-
 }
 ```
