@@ -13,9 +13,13 @@ Use the `@saber.externals(One, Two, ...)` annotation to add container externals.
 protocol AppContaining {}
 ```
 
-Every external is a `class` or `struct` with _instance_ properties and methods describing corresponding dependencies. Then to create a container you have to provide all external instances manually to its initializer.
+Every external is a `class` or `struct` with _instance_ properties (`let` or `var`) and methods describing corresponding dependencies. Then to create a container you have to provide all external instances manually to its initializer.
 
-Note that a property should have an __explicit__ type, because _Saber_ is unable to infer it automatically, so properties like `let env = Environment(...)` will be __ignored__. Also a method should __return__ a type. Non-returning methods will be __ignored__.
+What will be ignored:
+- Non-instance (`static` or `class`) properties/methods will be ignored.
+- Private (`private` or `fileprivate`) properties/methods will be ignored.
+- No type inferring is supported, e.g. `let env = Environment(...)` will be ignored. Re-write it as `let env: Environment = Environment(...)`.
+- A method should return a type. Non-returning methods will be ignored.
 
 ```swift
 class AppExternals {
