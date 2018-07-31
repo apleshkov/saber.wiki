@@ -103,6 +103,6 @@ All container annotations:
 * `@saber.container(Name)`: name of a generated container class (e.g. `@saber.container(AppContainer)`) and its filename: `%Name%.saber.swift` (e.g. `AppContainer.saber.swift`).
 * `@saber.scope(ScopeName)`: name of a container scope (e.g. `@saber.scope(App)`). Every [service](Service) is attached to a container via the same annotation.
 * `@saber.threadSafe`: [optional] makes a container [thread-safe](Thread-safety).
-* `@saber.dependsOn(A, B)`: [optional] comma-separated list of container [dependencies](Container-Dependency) - other containers (e.g. `@saber.dependsOn(UserContainer, AppContainer)`).
-* `@saber.externals(A, B)`: [optional] comma-separated list of container [externals](External) (e.g. `@saber.externals(Env, Analytics)`).
+* `@saber.dependsOn(OneContainer, AnotherContainer, ...)`: [optional] organizes a [multiple inheritance](Container-Inheritance), comma-separated list of containers to be inherited from.
+* `@saber.externals(A, B, ...)`: [optional] comma-separated list of container [externals](External) (e.g. `@saber.externals(Env, Analytics)`).
 * `@saber.imports(A, B)`: [optional] comma-separated list of additional modules to import inside a generated container file (e.g. `@saber.imports(UIKit, Alamofire)`). `Foundation` is added by default.
