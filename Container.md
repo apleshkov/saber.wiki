@@ -1,4 +1,4 @@
-[Dependency Injection (DI) containers](https://en.wikipedia.org/wiki/Dependency_injection) or [Inversion of Control (IoC) containers](https://en.wikipedia.org/wiki/Inversion_of_control) allows to make an object graph, automates object composition and manages their lifecycle.
+[Dependency Injection](https://en.wikipedia.org/wiki/Dependency_injection) (DI) containers or [Inversion of Control](https://en.wikipedia.org/wiki/Inversion_of_control) (IoC) containers allows to make an object graph, automates object composition and manages their lifecycle.
 
 _Saber_ uses the term ["service"](Service) for "object".
 
