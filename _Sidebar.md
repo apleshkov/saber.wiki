@@ -1,6 +1,7 @@
 * User's Guide
   * [Annotations](Annotations)
   * [Container](Container)
+    * [Dependency](Container-Dependency)
   * [Service](Service)
     * [Cached](Cached-Service)
   * Injections
@@ -14,4 +15,3 @@
   * [Binder](Binder)
   * [Provider](Provider)
   * [External](External)
-  * [Dependency](Dependency)
