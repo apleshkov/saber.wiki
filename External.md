@@ -38,8 +38,8 @@ class AppExternals {
 
     // ... (see above)
 
-    // - `env` will be taken from itself
-    // - `appService` is an average container service
+    // - `env` will be taken from the `AppExternals`
+    // - `appService` is a service from the `AppContainer`
     func bar(env: Environment, appService: AppService) -> Bar {
         return Bar(env: env, appService: appService)
     }
