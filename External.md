@@ -4,7 +4,7 @@ Sometimes it's necessary to configure a container with some _external_ dependenc
 - your object _instances_
 - ...
 
-Use the `@saber.externals(One, Two, ...)` annotation to add container externals. You can add more than one externals.
+Use the `@saber.externals(One, Two, ...)` annotation to add container externals. You can add _more than one_ external.
 
 ```
 // @saber.container(AppContainer)
