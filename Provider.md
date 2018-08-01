@@ -53,7 +53,7 @@ class LoggerProvider {
 class NetworkManager {
     
     // @saber.inject
-    init(logger: ConsoleLogger) {
+    init(logger: Logging) {
         // ...
     }
 }
@@ -66,7 +66,7 @@ import PerfectMySQL
 
 // @saber.scope(App)
 // @saber.cached
-class LoggerProvider {
+class DatabaseProvider {
     
     private let mysql = MySQL()
 
