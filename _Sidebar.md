@@ -15,3 +15,5 @@
   * [Binder](Binder)
   * [Provider](Provider)
   * [External](External)
+* Advanced
+  * [Injecting Containers](Injecting-Containers)
