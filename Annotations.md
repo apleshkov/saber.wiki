@@ -7,10 +7,9 @@ Simple rules to follow:
 ```swift
 // @saber.scope(App)
 struct A {}
-```
 
-Wrong:
-```swift
+// WRONG: 
+
 /* @saber.scope(App) */
 struct A {}
 ```
@@ -23,10 +22,9 @@ class A {
     // @saber.inject
     var foo: Foo!
 }
-```
 
-Wrong:
-```swift
+// WRONG: 
+
 class A { // @saber.scope(App)    
     var foo: Foo! // @saber.inject
 }
@@ -37,13 +35,42 @@ class A { // @saber.scope(App)
 // @saber.scope(App)
 // @saber.cached
 class A {}
-```
 
-Wrong:
-```swift
+// WRONG: 
+
 // @saber.scope(App) @saber.cached
 class A {}
 
 // @saber.scope(App) Any text on the same line breaks parsing
+class A {}
+```
+
+## No line breaks between annotations and a declaration
+
+```swift
+// WRONG: all annotations will be ignored
+
+// @saber.scope(App)
+// @saber.cached
+
+class A {}
+
+// WRONG: scope will be ignored
+
+// @saber.scope(App)
+
+// @saber.cached
+class A {}
+```
+
+## User comments
+
+```swift
+/* User text 
+ */
+// @saber.scope(App)
+// Also here
+// @saber.cached
+/// Or even here
 class A {}
 ```
