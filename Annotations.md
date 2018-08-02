@@ -5,11 +5,12 @@ Simple rules to follow:
 ## Only single-line comments
 
 ```swift
-// CORRECT:
 // @saber.scope(App)
 struct A {}
+```
 
-// WRONG:
+Wrong:
+```swift
 /* @saber.scope(App) */
 struct A {}
 ```
@@ -17,14 +18,15 @@ struct A {}
 ## All annotations above
 
 ```swift
-// CORRECT:
 // @saber.scope(App)
 class A {
     // @saber.inject
     var foo: Foo!
 }
+```
 
-// WRONG:
+Wrong:
+```swift
 class A { // @saber.scope(App)    
     var foo: Foo! // @saber.inject
 }
@@ -32,16 +34,16 @@ class A { // @saber.scope(App)
 ## One annotation per line
 
 ```swift
-// CORRECT:
 // @saber.scope(App)
 // @saber.cached
 class A {}
+```
 
-// WRONG:
+Wrong:
+```swift
 // @saber.scope(App) @saber.cached
 class A {}
 
-// WRONG:
 // @saber.scope(App) Any text on the same line breaks parsing
 class A {}
 ```
