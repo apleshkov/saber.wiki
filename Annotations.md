@@ -87,6 +87,7 @@ You can still use single-line comments everywhere.
 class A {}
 
 // WRONG:
+
 // @saber.scope(App)
 /* This line will stop the parser */
 class A {}
