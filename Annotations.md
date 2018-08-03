@@ -61,9 +61,21 @@ class A {}
 
 // @saber.cached
 class A {}
+
+// WRONG: scope will be ignored
+
+// @saber.scope(App)
+/*
+Multiline comment with newlines
+*/
+class A {}
 ```
 
 ## User comments
+
+Multiline comments stop _Saber_ parser, so place them above if needed. Any `/*` isn't recognizable, so it doesn't matter if there're newlines or not.
+
+You can still use single-line comments everywhere.
 
 ```swift
 /* User text 
@@ -72,5 +84,10 @@ class A {}
 // Also here
 // @saber.cached
 /// Or even here
+class A {}
+
+// WRONG:
+// @saber.scope(App)
+/* This line will stop the parser */
 class A {}
 ```
