@@ -60,6 +60,6 @@ class Foo {
     var baz: LazyInjection<Baz>!
 
     // @saber.inject
-    init(bar: LazyInjection<Bar>) {}
+    init(bar: LazyInjection<Bar>) { ... }
 }
 ```
