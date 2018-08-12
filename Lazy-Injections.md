@@ -36,3 +36,30 @@ class UserManager {
 ```
 
 Note that containers inject lazy dependencies as `{ [unowned self] in return self.dependency }`, so please be careful.
+
+# Typealias
+
+It's possible to simplify your lazy injections with a `typealias`.
+
+To "tell" _Saber_ about such type alias, you provide its name via a [configuration](../#configuration):
+```yaml
+lazyTypealias: LazyInjection
+```
+
+Then define it in your code like:
+```swift
+typealias LazyInjection<T> = () -> T
+```
+
+_Saber_ will consider `T` as a service to inject lazily:
+```swift
+// @saber.scope(App)
+class Foo {
+
+    // @saber.inject
+    var baz: LazyInjection<Baz>!
+
+    // @saber.inject
+    init(bar: LazyInjection<Bar>) {}
+}
+```
