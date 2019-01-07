@@ -2,7 +2,7 @@ It's very common situation for a complex app to have two or even more containers
 
 _Saber_ provides such inheritance via the `@saber.dependsOn(OneContainer, AnotherContainer, ...)` annotation. As you can see from the annotation signature it's a __multiple__ inheritance.
 
-Imagine there're two containers:
+Imagine two containers:
 ```swift
 // @saber.container(AppContainer)
 // @saber.scope(App)
@@ -27,7 +27,7 @@ class Database {
 }
 ```
 
-Then advance the `UserContainer` to be able to get configured with a user id. Let's do it via an [external](External). Also we use a [trick](External#constants-as-dependencies) to provide an internal Swift type as a dependency here.
+Then advance the `UserContainer` to be able to get configured with a user id. Let's do it via [externals](External). Also we use a [trick](External#constants-as-dependencies) to provide an internal Swift type as a dependency here.
 ```swift
 typealias UserId = String
 
@@ -67,7 +67,7 @@ class UserManager {
 }
 ```
 
-Now we can create our containers somewhere:
+Now we can use our containers:
 ```swift
 let appContainer = AppContainer()
 
@@ -76,4 +76,6 @@ let appContainer = AppContainer()
 let currentUserId = ...
 let userConfig = UserConfiguration(userId: currentUserId)
 let userContainer = UserContainer(appContainer: appContainer, userConfiguration: userConfig)
+
+print(userContainer.userManager.currentUser)
 ```
