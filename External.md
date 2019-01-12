@@ -10,85 +10,46 @@ Use the `@saber.externals(One, Two, ...)` annotation to add container externals.
 ```
 // @saber.container(AppContainer)
 // @saber.scope(App)
-// @saber.externals(AppExternals)
+// @saber.externals(CoolEventTracker, AwesomeLogger)
 protocol AppContaining {}
 ```
 
-Every external is a `class` or `struct` with _instance_ properties (`let` or `var`) and methods describing corresponding dependencies. Then to create a container you have to provide all external instances manually to its initializer.
+Then to create this container you have to provide all external instances manually to its initializer.
 ```swift
-AppContainer(appExternals: AppExternals())
-```
-
-What will be ignored:
-- Non-instance (`static` or `class`) properties/methods will be ignored.
-- Private (`private` or `fileprivate`) properties/methods will be ignored.
-- No type inferring is supported, e.g. `let env = Environment(...)` will be ignored. Re-write it as `let env: Environment = Environment(...)`.
-- A method should return a type. Non-returning methods will be ignored.
-
-```swift
-class AppExternals {
-
-    let env: Environment = Environment(...)
-
-    var userDefaults: UserDefaults {
-        return UserDefaults.standard
-    }
-}
-```
-
-It's also possible to make externals with any needed services via instance methods:
-```swift
-class AppExternals {
-
-    // ... (see above)
-
-    // - `env` will be taken from the `AppExternals`
-    // - `appService` is a service from the `AppContainer`
-    func bar(env: Environment, appService: AppService) -> Bar {
-        return Bar(env: env, appService: appService)
-    }
-}
+let appContainer = AppContainer(coolEventTracker: CoolSDK.sharedEventTracker, awesomeLogger: AwesomeLogger())
 ```
 
 # Constants as Dependencies
 
 It's possible to provide needed constants as dependencies via externals.
 
-Imagine there're two string constants: `analyticsKey` (a `String`) and `filePath` (a `String` too). So if we put them to an external as is, _Saber_ will fail to resolve them correctly due to the same type:
+Imagine there're two _string_ constants: `analyticsKey` and `filePath`. So if we try to register them as is, _Saber_ will fail to distinguish them:
 ```swift
-struct AppExternals {
-    
-    let analyticsKey: String = "..."
-    
-    let filePath: String = "/path/to/file"
-}
-
+// @saber.container(AppContainer)
 // @saber.scope(App)
-class MyService {
-    
-    // @saber.inject
-    init(analyticsKey: String, filePath: String) {
-        // ...
-    }
-}
+// @saber.externals(String, String)
+protocol AppContaining {}
 ```
 
-One of the solution is to use `typealias`es:
+Let's use `typealias`es:
 ```swift
 typealias AnalyticsKey = String
 
 typealias FilePath = String
+
+// @saber.container(AppContainer)
+// @saber.scope(App)
+// @saber.externals(AnalyticsKey, FilePath)
+protocol AppContaining {}
 ```
 
-Then we have to change the code above to use the typealiases instead of `String`:
+So we can create the container like:
 ```swift
-struct AppExternals {
-    
-    let analyticsKey: AnalyticsKey = "..."
-    
-    let filePath: FilePath = "/path/to/file"
-}
+let appContainer = AppContainer(analyticsKey: "abc123", filePath: "/path/to/file")
+```
 
+Now it's possible to use our externals in a service:
+```swift
 // @saber.scope(App)
 class MyService {
     
@@ -98,5 +59,3 @@ class MyService {
     }
 }
 ```
-
-Now _Saber_ is able to distinguish our constants and a `MyService` instance will get proper values.
