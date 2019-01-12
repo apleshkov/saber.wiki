@@ -49,7 +49,7 @@ class UserManager {
     
     // @saber.inject
     // - `database` will be taken from the `AppContainer`
-    // - `userId` will be taken from the `UserConfiguration` external
+    // - `userId` will be taken from the `UserContainer` external
     init(database: Database, userId: UserId) {
         self.currentUser = database.user(id: userId)
     }
