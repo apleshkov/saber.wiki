@@ -29,23 +29,12 @@ class Database {
 
 Then advance the `UserContainer` to be able to get configured with a user id. Let's do it via [externals](External). Also we use a [trick](External#constants-as-dependencies) to provide an internal Swift type as a dependency here.
 ```swift
-typealias UserId = String
-
-struct UserConfiguration {
-    
-    let userId: UserId
-    
-    init(userId: UserId) {
-        self.userId = userId
-    }
-}
-
-// Setting the external above to the container:
+typealias UserId = String // the trick
 
 // @saber.container(UserContainer)
 // @saber.scope(User)
 // @saber.dependsOn(AppContainer)
-// @saber.externals(UserConfiguration)
+// @saber.externals(UserId)
 // ^ HERE!
 protocol UserContaining {}
 ```
@@ -74,8 +63,7 @@ let appContainer = AppContainer()
 // ...
 
 let currentUserId = ...
-let userConfig = UserConfiguration(userId: currentUserId)
-let userContainer = UserContainer(appContainer: appContainer, userConfiguration: userConfig)
+let userContainer = UserContainer(appContainer: appContainer, userId: currentUserId)
 
 print(userContainer.userManager.currentUser)
 ```
