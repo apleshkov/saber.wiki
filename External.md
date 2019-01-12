@@ -16,7 +16,10 @@ protocol AppContaining {}
 
 Then to create this container you have to provide all external instances manually to its initializer.
 ```swift
-let appContainer = AppContainer(coolEventTracker: CoolSDK.sharedEventTracker, awesomeLogger: AwesomeLogger())
+let appContainer = AppContainer(
+    coolEventTracker: CoolSDK.sharedEventTracker,
+    awesomeLogger: AwesomeLogger()
+)
 ```
 
 # Constants as Dependencies
@@ -43,12 +46,15 @@ typealias FilePath = String
 protocol AppContaining {}
 ```
 
-So we can create the container like:
+Now we can create this container like:
 ```swift
-let appContainer = AppContainer(analyticsKey: "abc123", filePath: "/path/to/file")
+let appContainer = AppContainer(
+    analyticsKey: "abc123",
+    filePath: "/path/to/file"
+)
 ```
 
-Now it's possible to use our externals in a service:
+And use our externals somewhere:
 ```swift
 // @saber.scope(App)
 class MyService {
