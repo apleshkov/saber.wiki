@@ -23,7 +23,18 @@ class UserManager {
 }
 ```
 
-Create an instance of the `AppContainer` somewhere in your code, e.g. in `AppDelegate.swift`:
+Then annotate your `ViewController`, so _Saber_ will generate an exposed injector to invoke manually:
+```swift
+// @saber.scope(App)
+// @saber.injectOnly
+class ViewController: UIViewController {
+
+    // @saber.inject
+    var userManager: UserManager!
+}
+```
+
+Run _Saber_ to generate the `AppContainer` and expose it somewhere in your code, e.g. in `AppDelegate.swift`:
 ```swift
 @UIApplicationMain
 class AppDelegate: UIResponder, UIApplicationDelegate {
@@ -36,7 +47,7 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
 }
 ```
 
-Then annotate your `ViewController`:
+Now we can use the generated injector:
 ```swift
 // @saber.scope(App)
 // @saber.injectOnly
@@ -49,7 +60,7 @@ class ViewController: UIViewController {
         super.awakeFromNib()
         
         let appContainer = (UIApplication.shared.delegate as! AppDelegate).appContainer
-        appContainer.injectTo(viewController: self)
+        appContainer.injectTo(viewController: self) // HERE!
 
         print(userManager.currentUserName) // Steve
     }
