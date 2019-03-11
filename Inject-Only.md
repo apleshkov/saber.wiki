@@ -1,4 +1,4 @@
-There're some cases when you don't control a service creation. For example you're creating an iOS app with Interface Builder.
+There're some cases when you want to create a service manually or barely don't control its creation (e.g. you use Storyboards).
 
 All you need is to annotate your service with `@saber.injectOnly` and invoke the generated injector manually.
 
