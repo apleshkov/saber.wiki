@@ -65,3 +65,37 @@ class MyService {
     }
 }
 ```
+
+# Weak & Unowned Externals
+
+_NOTE: This feature is available from 0.2.1_
+
+By default externals are **strong** inside a container, but there are cases you don't want to retain them. _Saber_ provides such functionality by attributing externals inside the annotation as `weak` or `unowned`. Also _any_ external could be _optional_ or _force unwrapped_ and it doesn't matter what attribute you use.
+
+- Every `weak` external is stored as `var` due to the nature of weak references. Keep in mind _Saber_ **doesn't** mark a `weak` external as optional automatically, so you have to add `?` at the end by yourself (see example below).
+- Every `unowned` is stored as `let` - the same way a container stores every non-attributed (or `strong`) external.
+
+```swift
+// @saber.container(AppContainer)
+// @saber.scope(App)
+// @saber.externals(weak Foo, weak Bar?, unowned Baz, unowned Qux!)
+protocol AppContaining {}
+```
+
+Thus it'll be generated as:
+```swift
+// NOTE: `internal` is used by default and can be changed via Saber configuration
+class AppContiner: AppContaining {
+    internal weak var foo: Foo // WON'T compile - should be optional (see `bar`)
+    internal weak var bar: Bar?
+    internal unowned let baz: Baz
+    internal unowned let qux: Qux!
+
+    internal init(foo: Foo, bar: Bar?, baz: Baz, qux: Qux!) {
+        self.foo = foo
+        self.bar = bar
+        self.baz = baz
+        self.qux = qux
+    }
+}
+```
